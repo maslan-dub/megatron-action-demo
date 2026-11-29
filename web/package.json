@@ -1,0 +1,9 @@
+{
+  "name": "megatron-demo-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo web app for the Megatron GitHub Action. Pins an old axios with known vulnerabilities.",
+  "dependencies": {
+    "axios": "0.21.1"
+  }
+}

@@ -1,0 +1,24 @@
+# Scans this repository with the Megatron GitHub Action, the same way a customer would.
+name: Megatron
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write # send the SARIF report to GitHub code scanning
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: registryAIQ/megatron-github-action@v1
+        with:
+          token: ${{ secrets.MEGATRON_TOKEN }}
+          project: Megatron Action Demo
+          # Pull requests fail on high or critical vulnerabilities, to show the gate.
+          # Pushes to main only report, so main stays green.
+          fail-on: ${{ github.event_name == 'pull_request' && 'high' || 'none' }}
