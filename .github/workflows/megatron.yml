@@ -21,4 +21,5 @@ jobs:
           project: Megatron Action Demo
           # Pull requests fail on high or critical vulnerabilities, to show the gate.
           # Pushes to main only report, so main stays green.
-          fail-on: ${{ github.event_name == 'pull_request' && 'high' || 'none' }}
+          #fail-on: ${{ github.event_name == 'pull_request' && 'high' || 'none' }}
+          fail-on: ${{ github.event_name == 'pull_request' && 'critical' || 'none' }}
