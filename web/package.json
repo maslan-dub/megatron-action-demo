@@ -4,6 +4,6 @@
   "private": true,
   "description": "Demo web app for the Megatron GitHub Action. Pins an old axios with known vulnerabilities.",
   "dependencies": {
-    "axios": "0.21.1"
+    "axios": "0.33.0"
   }
 }
